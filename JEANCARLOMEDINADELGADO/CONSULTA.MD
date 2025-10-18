@@ -46,8 +46,46 @@ reduce(15);
 ### Pregunta 2: Los Callbacks
 
 * **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
-* **2.2.** Investiga en internet sobre el término **"Callback Hell"** o **"Pyramid of Doom"**. Pega un ejemplo de código que lo ilustre y explica por qué esa estructura es problemática para la legibilidad y el mantenimiento del código a largo plazo.
 
+
+En JavaScript, los callbacks se utilizaban principalmente para manejar tareas asíncronas, es decir, aquellas que toman tiempo en completarse, como: Leer o escribir un archivo, hacer una petición a un servidor , esperar una respuesta del usuario o un temporizador, etc.
+
+Como JavaScript no puede detenerse mientras espera que algo termine (porque solo ejecuta una cosa a la vez), los callbacks permiten seguir ejecutando el resto del código y luego volver a ejecutar la función callback cuando la tarea termine.
+
+* **2.2.** Investiga en internet sobre el término **"Callback Hell"** o **"Pyramid of Doom"**. Pega un ejemplo de código que lo ilustre y explica por qué esa estructura es problemática para la legibilidad y el mantenimiento del código a largo plazo.
+##Codigo
+
+function getUser(userId, callback) {
+  setTimeout(() => {
+    console.log('Usuario obtenido');
+    callback({ id: userId, name: 'Juan' });
+  }, 1000);
+}
+
+function getOrders(user, callback) {
+  setTimeout(() => {
+    console.log('Pedidos obtenidos para', user.name);
+    callback(['pedido1', 'pedido2']);
+  }, 1000);
+}
+
+function processOrders(orders, callback) {
+  setTimeout(() => {
+    console.log('Pedidos procesados:', orders);
+    callback('resultado final');
+  }, 1000);
+}
+
+// Ejecución en cascada: cada paso depende del anterior
+getUser(123, (user) => {
+  getOrders(user, (orders) => {
+    processOrders(orders, (resultado) => {
+      console.log('Resultado final:', resultado);
+    });
+  });
+});
+
+## fin codigo
 **[ESPACIO PARA TU RESPUESTA 2]**
 
 ---
