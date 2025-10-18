@@ -145,11 +145,21 @@ Permiten: Enviar solicitudes HTTP (GET, POST, PUT, DELETE, etc.), ver las respue
 en resumen son laboratorios para probar y analizar APIs fácilmente
 
 3.5 Respuesta
-100 – 199 (Informativos) ->Indican que el servidor recibió la solicitud y el proceso sigue en curso. -> 100 Continue: el servidor recibió parte de la solicitud y el cliente debe continuar enviando el resto.
-200 – 299 (Éxito)-> Indican que la solicitud se procesó correctamente.-> 200 OK: la solicitud fue exitosa y se devolvió la información solicitada.
-300 – 399 (Redirección)-> Indican que se necesita otra acción o una nueva URL para completar la solicitud. -> 301 Moved Permanently: el recurso se movió de forma permanente a otra URL.
-400 – 499 (Errores del cliente)	Indican que hubo un problema con la solicitud enviada por el cliente.	404 Not Found: el recurso solicitado no existe en el servidor.
-500 – 599 (Errores del servidor)	Indican que el servidor falló al procesar una solicitud válida.	500 Internal Server Error: ocurrió un error interno en el servidor.
+Codigo 100 – 199 (Informativos) 
+    -Proposito general: Indican que el servidor recibió la solicitud y el proceso sigue en curso.
+    -Tipo de respuesta: 100 Continue: el servidor recibió parte de la solicitud y el cliente debe continuar enviando el resto.
+Codigo 200 – 299 (Éxito)
+    -Proposito general: Indican que la solicitud se procesó correctamente.
+    -Tipo de respuesta: 200 OK: la solicitud fue exitosa y se devolvió la información solicitada.
+Codigo 300 – 399 (Redirección)  
+    -Proposito general: Indican que se necesita otra acción o una nueva URL para completar la solicitud. 
+    -Tipo de respuesta: 301 Moved Permanently: el recurso se movió de forma permanente a otra URL.
+Codigo 400 – 499 (Errores del cliente)
+	-Proposito general: Indican que hubo un problema con la solicitud enviada por el cliente.
+    -Tipo de respuesta: 404 Not Found: el recurso solicitado no existe en el servidor.
+Codigo 500 – 599 (Errores del servidor)
+	-Proposito general: Indican que el servidor falló al procesar una solicitud válida.
+    -Tipo de respuesta: 500 Internal Server Error: ocurrió un error interno en el servidor.
 ---
 
 ### Pregunta 4: Las Promesas (La solución elegante)
@@ -157,8 +167,31 @@ en resumen son laboratorios para probar y analizar APIs fácilmente
 * **4.1.** ¿Qué es una **Promesa (`Promise`)** en JavaScript? Describe detalladamente sus tres estados posibles: `pending`, `fulfilled` y `rejected`.
 * **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? Explica el papel que juegan los métodos `.then()`, `.catch()` y `.finally()` en el manejo de una promesa.
 
-**[ESPACIO PARA TU RESPUESTA 4]**
+4.1 Respuesta
+Una promesa en JavaScript es un objeto que representa el resultado eventual (éxito o error) de una operación asíncrona.
+Es como un “acuerdo” de que algo se completará más tarde, sin detener el resto del código.
 
+Cuando haces algo que toma tiempo (por ejemplo, pedir datos a una API o leer un archivo), JavaScript no se queda esperando. En cambio, devuelve una promesa que te avisará cuando la tarea haya terminado.
+
+Una promesa puede encontrarse en tres estados posibles:
+
+Estado	Descripción	Ejemplo cotidiano
+- pending (pendiente) 
+    Descripcion -> La operación aún no se ha completado.
+    Ejemplo -> Estás esperando una pizza que aún no llega.
+- fulfilled (cumplida)
+    Descripcion ->La operación se completó correctamente y devuelve un resultado.
+	Ejemplo -> El repartidor llega con tu pizza.
+- rejected (rechazada)
+    Descripcion ->La operación falló y devuelve un error.
+    Ejemplo -> El repartidor se perdió y no llega con la pizza.
+
+4.2 Respuesta
+El "Callback Hell" ocurre cuando se anidan demasiados callbacks dentro de otros, generando código en forma de pirámide difícil de leer y mantener.
+Las promesas solucionan esto al permitir encadenar las operaciones asíncronas de manera más clara y lineal, sin tanto anidamiento.
+.then()	-> Se ejecuta cuando la promesa se cumple (fulfilled). Puede devolver otro valor o promesa, permitiendo el encadenamiento.
+.catch() -> Se ejecuta si la promesa es rechazada (rejected). Maneja errores.
+.finally() -> Se ejecuta siempre, haya éxito o error. Ideal para limpiar recursos o mostrar mensajes finales.
 ---
 
 ### Pregunta 5: Async/Await (Azúcar sintáctico)
@@ -167,4 +200,29 @@ en resumen son laboratorios para probar y analizar APIs fácilmente
 * **5.2.** A menudo se dice que `async/await` es "azúcar sintáctico" sobre las Promesas. ¿Qué significa esta afirmación? Explícalo con tus palabras.
 * **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
 
-**[ESPACIO PARA TU RESPUESTA 5]**
+5.1 Respuesta
+Las palabras clave async y await son una forma más simple y legible de trabajar con código asíncrono basado en promesas en JavaScript.
+
+Básicamente, hacen que el código asíncrono parezca síncrono, es decir, que se lea de arriba hacia abajo como un flujo normal.
+
+- async
+
+Se coloca antes de una función para indicar que esa función devuelve una promesa.
+Todo lo que devuelva dentro de la función se envuelve automáticamente en una promesa.
+
+- await
+
+Solo puede usarse dentro de una función async.
+Hace que JavaScript espere a que la promesa se resuelva (o sea rechazada) antes de continuar con la siguiente línea.
+
+¿Qué problema resuelven?
+
+El uso de .then() y .catch() puede hacer que el código se vea anidado o fragmentado.
+Con async/await, el código es más limpio, secuencial y fácil de entender, especialmente cuando hay varias operaciones asíncronas encadenadas.
+
+5.2 Respuesta
+
+Cuando se dice que async/await es “azúcar sintáctico”, significa que no es una nueva forma de manejar la asincronía, sino una forma más bonita de escribir lo mismo que ya se puede hacer con promesas.
+
+5.3 Respuesta
+
