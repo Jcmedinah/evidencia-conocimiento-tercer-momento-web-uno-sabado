@@ -225,4 +225,31 @@ Con async/await, el código es más limpio, secuencial y fácil de entender, esp
 Cuando se dice que async/await es “azúcar sintáctico”, significa que no es una nueva forma de manejar la asincronía, sino una forma más bonita de escribir lo mismo que ya se puede hacer con promesas.
 
 5.3 Respuesta
+// promesa
+function obtenerDatos() {
+  return new Promise((resolve, reject) => {
+    const exito = Math.random() > 0.5; // 50% de probabilidad
+    setTimeout(() => {
+      if (exito) {
+        resolve("Datos obtenidos correctamente.");
+      } else {
+        reject("Error al obtener los datos.");
+      }
+    }, 1000);
+  });
+}
 
+//  async/await
+async function ejecutarProceso() {
+  try {
+    console.log("Cargando datos...");
+    const resultado = await obtenerDatos(); // Espera a que la promesa se resuelva
+    console.log(resultado); // Muestra el mensaje de éxito
+  } catch (error) {
+    console.error(error); // Captura el error si la promesa falla
+  } finally {
+    console.log("Proceso finalizado");
+  }
+}
+
+ejecutarProceso();
