@@ -86,7 +86,7 @@ getUser(123, (user) => {
 });
 
 ## fin codigo
-**[ESPACIO PARA TU RESPUESTA 2]**
+
 
 ---
 
@@ -103,8 +103,53 @@ getUser(123, (user) => {
     * **Codigos (400-499):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
     * **Codigos (500-599):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
 
-**[ESPACIO PARA TU RESPUESTA 3]**
+3.1 Respuesta:
+una API es un mensajero que lleva una solicitud de un programa a otro y luego devuelve la respuesta
 
+3.2 Respuesta:
+Una API REST (Representational State Transfer) es un tipo de API que usa el protocolo HTTP (el mismo que usan los sitios web) para comunicarse entre cliente y servidor.
+Se basa en principios simples y estándares web, lo que la hace ligera y fácil de usar.
+- Usa métodos HTTP como:
+
+    GET -> obtener información
+
+    POST ->  crear algo
+
+    PUT -> actualizar algo
+
+    DELETE -> eliminar algo
+
+- Devuelve los datos normalmente en formato JSON.
+- Es stateless (sin estado): cada solicitud se procesa de forma independiente.
+- Usa URLs claras para identificar recursos (por ejemplo: /usuarios, /productos/10).
+
+3.3 Respuesta:
+Un endpoint es una dirección o URL específica dentro de una API que permite acceder a un recurso o información concreta.
+Cada endpoint representa una “puerta” hacia un tipo de dato dentro del sistema.
+Por ejemplo:  https://rickandmortyapi.com/api/character/2
+El endpoint "/api/character/2" Accede a la información del personaje con ID = 2. y obtendria un JSON con los datos del personaje por ejemplo:
+
+{
+  "id": 2,
+  "name": "Morty Smith",
+  "status": "Alive",
+  "species": "Human",
+  "gender": "Male"
+}
+
+3.4 Respuesta
+Herramientas como Postman o Thunder Client (VS Code) sirven para probar APIs sin necesidad de escribir código.
+
+Permiten: Enviar solicitudes HTTP (GET, POST, PUT, DELETE, etc.), ver las respuestas (datos, errores, tiempos, encabezados), probar endpoints antes de conectarlos con una aplicación real, automatizar pruebas o documentar APIs.
+
+en resumen son laboratorios para probar y analizar APIs fácilmente
+
+3.5 Respuesta
+100 – 199 (Informativos) ->Indican que el servidor recibió la solicitud y el proceso sigue en curso. -> 100 Continue: el servidor recibió parte de la solicitud y el cliente debe continuar enviando el resto.
+200 – 299 (Éxito)-> Indican que la solicitud se procesó correctamente.-> 200 OK: la solicitud fue exitosa y se devolvió la información solicitada.
+300 – 399 (Redirección)-> Indican que se necesita otra acción o una nueva URL para completar la solicitud. -> 301 Moved Permanently: el recurso se movió de forma permanente a otra URL.
+400 – 499 (Errores del cliente)	Indican que hubo un problema con la solicitud enviada por el cliente.	404 Not Found: el recurso solicitado no existe en el servidor.
+500 – 599 (Errores del servidor)	Indican que el servidor falló al procesar una solicitud válida.	500 Internal Server Error: ocurrió un error interno en el servidor.
 ---
 
 ### Pregunta 4: Las Promesas (La solución elegante)
